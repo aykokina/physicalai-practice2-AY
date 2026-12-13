@@ -1,0 +1,6 @@
+run,training_command,num_envs,mean_reward,grasps,successes,training_seconds,reward_delta_pct,successes_delta
+baseline,python3 -u train.py --exp_name baseline --device cuda:0 --num_envs 4096 --max_iters 1001 --seed 42,4096,1412.1357421875,10,10,5569,0.0,0
+num_envs_2048,python3 -u train.py --exp_name num_envs_2048 --device cuda:0 --num_envs 2048 --max_iters 1001 --seed 42,2048,694.3880004882812,0,0,3104,-50.82710678984556,-10
+box_target_strong,python3 -u train.py --exp_name box_target_strong --device cuda:0 --num_envs 4096 --max_iters 1001 --seed 42 --reward-scale box_target 40.0,4096,1016.4760131835938,0,0,5539,-28.018533713409223,-10
+qpos_strong,python3 -u train.py --exp_name qpos_strong --device cuda:0 --num_envs 4096 --max_iters 1001 --seed 42 --reward-scale robot_target_qpos 30.0,4096,4542.02734375,0,0,4476,221.64240363423366,-10
+gripper_box_half,python3 -u train.py --exp_name gripper_box_half --device cuda:0 --num_envs 4096 --max_iters 1001 --seed 42 --reward-scale gripper_box 2.0,4096,1124.3798828125,10,10,5528,-20.377351183622437,0
